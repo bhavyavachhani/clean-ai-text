@@ -4,19 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="iYy39yAzf1N-SVmskmCcgdl9Pdt315Z4j9lCU-9uZZI" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CleanAIText — Strip AI Watermarks & Export ChatGPT Markdown to Word/PDF</title>
+  <title>CleanAIText — Strip AI Watermarks &amp; Export ChatGPT Markdown to Word/PDF</title>
   <meta name="description" content="Strip hidden Unicode watermarks, zero-width spaces, and em-dashes from AI text, or convert ChatGPT and Claude Markdown directly into clean DOCX and PDF documents." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://clean-ai-text.pages.dev/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B'/%3E%3Cpath d='M9 11V9h14v2M13 23h6M16 9v14' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="CleanAIText — AI Watermark Remover & Markdown to DOCX/PDF" />
+  <meta property="og:title" content="CleanAIText — AI Watermark Remover &amp; Markdown to DOCX/PDF" />
   <meta property="og:description" content="Remove invisible AI characters and export clean Word or PDF files 100% locally in your browser." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://clean-ai-text.pages.dev/" />
-
-  <!-- Paste your Google AdSense script tag right below once you create your AdSense account -->
 
   <!-- Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,9 +23,8 @@
 
   <!-- Client-Side Engines -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <!-- FAQ Schema -->
   <script type="application/ld+json">
@@ -74,7 +71,6 @@
       --radius-md: 10px;
       --radius-lg: 14px;
       --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
-      --shadow-lg: 0 24px 48px rgba(9, 9, 11, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -87,8 +83,6 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
-    body.is-pro .ad-slot { display: none !important; }
 
     header {
       position: sticky;
@@ -148,56 +142,11 @@
 
     .nav-link:hover { color: var(--text); }
 
-    .btn-upgrade {
-      background: var(--primary);
-      color: #FFFFFF;
-      border: 1px solid var(--primary);
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s;
-    }
-
-    .btn-upgrade:hover { background: var(--primary-hover); }
-
-    body.is-pro .btn-upgrade {
-      background: var(--success-bg);
-      color: var(--success-text);
-      border-color: var(--success-border);
-    }
-
     main {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 24px 24px 72px;
+      padding: 32px 24px 72px;
     }
-
-    .ad-slot {
-      width: 100%;
-      min-height: 90px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      margin-bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .ad-slot-mid { margin-top: 28px; margin-bottom: 0; }
 
     .page-header {
       display: flex;
@@ -513,161 +462,6 @@
 
     .footer-links a:hover { color: var(--text); }
 
-    /* Direct Payment Checkout Modal */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 9, 11, 0.45);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .checkout-sheet {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      animation: sheetIn 0.18s ease-out;
-    }
-
-    @keyframes sheetIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .checkout-head {
-      padding: 20px 22px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .checkout-head h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; }
-    .checkout-head p { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
-
-    .close-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px;
-      border-radius: 6px;
-      display: grid;
-      place-items: center;
-    }
-
-    .close-btn:hover { background: var(--surface-subtle); color: var(--text); }
-    .checkout-body { padding: 20px 22px 22px; }
-
-    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-
-    .plan-card {
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 13px;
-      cursor: pointer;
-      transition: all 0.15s;
-      position: relative;
-      background: var(--surface);
-      text-align: left;
-    }
-
-    .plan-card:hover { border-color: var(--border-strong); }
-    .plan-card.selected { border-color: var(--primary); background: #FAFAFA; box-shadow: 0 0 0 1px var(--primary); }
-
-    .plan-tag {
-      position: absolute;
-      top: -9px;
-      right: 10px;
-      background: var(--primary);
-      color: #FFFFFF;
-      font-size: 0.65rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 99px;
-      letter-spacing: 0.02em;
-    }
-
-    .plan-name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
-    .plan-price { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 2px; color: var(--text); }
-    .plan-sub { font-size: 0.74rem; color: var(--text-muted); }
-
-    .perks-list { list-style: none; margin-bottom: 18px; display: flex; flex-direction: column; gap: 7px; }
-    .perks-list li { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-secondary); }
-    .perks-list svg { color: var(--success-text); flex-shrink: 0; }
-
-    .section-label {
-      font-size: 0.74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
-
-    .method-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 6px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s;
-    }
-
-    .method-btn.selected { border-color: var(--primary); color: var(--text); background: var(--bg); font-weight: 600; }
-
-    .btn-pay-full {
-      width: 100%;
-      height: 42px;
-      background: var(--primary);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.15s;
-    }
-
-    .btn-pay-full:hover { background: var(--primary-hover); }
-    .btn-pay-full:disabled { opacity: 0.7; cursor: wait; }
-
-    .secure-note {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
     @media (max-width: 820px) {
       .split-grid { grid-template-columns: 1fr; }
       .editor-pane:first-child { border-right: none; border-bottom: 1px solid var(--border); }
@@ -695,23 +489,11 @@
         <a href="#workspace" class="nav-link" onclick="switchTab('cleaner')">Text Cleaner</a>
         <a href="#workspace" class="nav-link" onclick="switchTab('converter')">DOCX / PDF Export</a>
         <a href="about.html" class="nav-link">About</a>
-        <button class="btn-upgrade" id="proNavBtn" onclick="openCheckout()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-          </svg>
-          <span id="proNavLabel">Go Pro — Ad-Free</span>
-        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Top AdSense Banner -->
-    <div class="ad-slot" aria-label="Advertisement">
-      <span>Sponsored</span>
-      <span style="font-size: 0.75rem; text-transform: none; letter-spacing: 0;">Google AdSense 728x90 Leaderboard Unit</span>
-    </div>
-
     <div class="page-header" id="workspace">
       <div class="header-copy">
         <h1>AI Text Sanitizer &amp; Document Exporter</h1>
@@ -876,12 +658,6 @@
 
     </section>
 
-    <!-- Mid-Page AdSense Unit -->
-    <div class="ad-slot ad-slot-mid" aria-label="Advertisement">
-      <span>Sponsored</span>
-      <span style="font-size: 0.75rem; text-transform: none; letter-spacing: 0;">Google AdSense Responsive Unit</span>
-    </div>
-
     <section class="docs-section" id="overview">
       <article class="doc-card">
         <div class="doc-card-icon">
@@ -932,114 +708,7 @@
     </div>
   </footer>
 
-  <!-- Direct Payment Checkout Modal -->
-  <div class="modal-overlay" id="checkoutModal" onclick="handleBackdropClick(event)">
-    <div class="checkout-sheet" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <div class="checkout-head">
-        <div>
-          <h3 id="checkoutTitle">Upgrade to CleanAIText Pro</h3>
-          <p>Instant ad-free access activated immediately after payment.</p>
-        </div>
-        <button class="close-btn" onclick="closeCheckout()" aria-label="Close checkout">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="checkout-body">
-        <div class="plan-grid">
-          <button type="button" class="plan-card" id="plan-weekly" onclick="selectPlan('weekly')">
-            <div class="plan-name">7-Day Pass</div>
-            <div class="plan-price">&#8377;49</div>
-            <div class="plan-sub">One-time &middot; No auto-renew</div>
-          </button>
-
-          <button type="button" class="plan-card selected" id="plan-lifetime" onclick="selectPlan('lifetime')">
-            <span class="plan-tag">BEST VALUE</span>
-            <div class="plan-name">Lifetime Pro</div>
-            <div class="plan-price">&#8377;299</div>
-            <div class="plan-sub">Pay once &middot; Use forever</div>
-          </button>
-        </div>
-
-        <ul class="perks-list">
-          <li>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Zero ads across all pages instantly
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Unlimited DOCX &amp; PDF document exports
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Instant unlock — no account or code needed
-          </li>
-        </ul>
-
-        <div class="section-label">Choose Payment Method</div>
-        <div class="method-grid">
-          <button type="button" class="method-btn selected" id="method-upi" onclick="selectMethod('upi')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-              <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
-            UPI / QR
-          </button>
-          <button type="button" class="method-btn" id="method-card" onclick="selectMethod('card')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-              <line x1="1" y1="10" x2="23" y2="10"/>
-            </svg>
-            Card
-          </button>
-          <button type="button" class="method-btn" id="method-intl" onclick="selectMethod('intl')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="2" y1="12" x2="22" y2="12"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-            Global
-          </button>
-        </div>
-
-        <button type="button" class="btn-pay-full" id="payNowBtn" onclick="launchPayment()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-          <span id="payBtnLabel">Pay &#8377;299 via UPI</span>
-        </button>
-
-        <div class="secure-note">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-          Secured by Razorpay &amp; Lemon Squeezy SSL Encryption
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const PAYMENT_CONFIG = {
-      testMode: true,
-      razorpayKeyId: 'rzp_live_YOUR_KEY_HERE',
-      globalCheckoutUrls: {
-        weekly: 'https://yourstore.lemonsqueezy.com/buy/weekly-pass',
-        lifetime: 'https://yourstore.lemonsqueezy.com/buy/lifetime-pro'
-      },
-      plans: {
-        weekly: { name: 'CleanAIText 7-Day Pass', amountINR: 49, amountUSD: '$0.99' },
-        lifetime: { name: 'CleanAIText Lifetime Pro', amountINR: 299, amountUSD: '$4.99' }
-      }
-    };
-
-    let selectedPlan = 'lifetime';
-    let selectedMethod = 'upi';
-
     function switchTab(tab) {
       document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
@@ -1158,7 +827,7 @@
     }
 
     function pasteSampleMarkdown() {
-      document.getElementById('mdInput').value = `# Q4 Product Launch Brief\n\nSummary of **core milestones** and technical deliverables for release.\n\n## 1. Execution Priorities\n- Deploy client-side sanitization engine\n- Verify Core Web Vitals above 98 across mobile and desktop\n- Integrate direct UPI and card checkout\n\n## 2. Traffic & Revenue Forecast\n| Channel | Monthly Sessions | Target RPM |\n| :--- | :--- | :--- |\n| Organic Search | 50,000 | $9.20 |\n| Direct Return | 18,000 | $12.40 |\n\n> All document conversions execute locally with zero cloud storage.`;
+      document.getElementById('mdInput').value = `# Q4 Product Launch Brief\n\nSummary of **core milestones** and technical deliverables for release.\n\n## 1. Execution Priorities\n- Deploy client-side sanitization engine\n- Verify Core Web Vitals above 98 across mobile and desktop\n- Export clean formatted Word and PDF files locally\n\n## 2. Traffic & Performance Targets\n| Channel | Monthly Sessions | Target Speed |\n| :--- | :--- | :--- |\n| Organic Search | 50,000 | < 0.8s |\n| Direct Return | 18,000 | < 0.5s |\n\n> All document conversions execute locally with zero cloud storage.`;
       renderMarkdownPreview();
     }
 
@@ -1271,88 +940,6 @@
         return new TextRun({ text: part });
       });
     }
-
-    function checkProStatus() {
-      const proData = localStorage.getItem('cleanaitext_pro_active');
-      if (!proData) return;
-      const parsed = JSON.parse(proData);
-      if (parsed.expiresAt && Date.now() > parsed.expiresAt) {
-        localStorage.removeItem('cleanaitext_pro_active');
-        return;
-      }
-      document.body.classList.add('is-pro');
-      document.getElementById('proNavLabel').textContent = 'Pro Active';
-    }
-
-    function activatePro(planKey) {
-      const expiresAt = planKey === 'weekly' ? Date.now() + 7 * 24 * 60 * 60 * 1000 : null;
-      localStorage.setItem('cleanaitext_pro_active', JSON.stringify({ plan: planKey, activatedAt: Date.now(), expiresAt }));
-      checkProStatus();
-      closeCheckout();
-    }
-
-    function openCheckout() {
-      if (document.body.classList.contains('is-pro')) return;
-      document.getElementById('checkoutModal').classList.add('open');
-      updatePayButtonLabel();
-    }
-
-    function closeCheckout() { document.getElementById('checkoutModal').classList.remove('open'); }
-    function handleBackdropClick(e) { if (e.target.id === 'checkoutModal') closeCheckout(); }
-
-    function selectPlan(plan) {
-      selectedPlan = plan;
-      document.querySelectorAll('.plan-card').forEach(el => el.classList.remove('selected'));
-      document.getElementById('plan-' + plan).classList.add('selected');
-      updatePayButtonLabel();
-    }
-
-    function selectMethod(method) {
-      selectedMethod = method;
-      document.querySelectorAll('.method-btn').forEach(el => el.classList.remove('selected'));
-      document.getElementById('method-' + method).classList.add('selected');
-      updatePayButtonLabel();
-    }
-
-    function updatePayButtonLabel() {
-      const plan = PAYMENT_CONFIG.plans[selectedPlan];
-      const label = document.getElementById('payBtnLabel');
-      if (selectedMethod === 'intl') label.textContent = `Pay ${plan.amountUSD} via Card / PayPal`;
-      else if (selectedMethod === 'card') label.textContent = `Pay ₹${plan.amountINR} via Debit / Credit Card`;
-      else label.textContent = `Pay ₹${plan.amountINR} via UPI / QR`;
-    }
-
-    function launchPayment() {
-      const plan = PAYMENT_CONFIG.plans[selectedPlan];
-      const payBtn = document.getElementById('payNowBtn');
-
-      if (PAYMENT_CONFIG.testMode) {
-        payBtn.disabled = true;
-        document.getElementById('payBtnLabel').textContent = 'Opening Payment Gateway...';
-        setTimeout(() => { payBtn.disabled = false; activatePro(selectedPlan); }, 1000);
-        return;
-      }
-
-      if (selectedMethod === 'intl') {
-        window.open(PAYMENT_CONFIG.globalCheckoutUrls[selectedPlan], '_blank', 'noopener');
-        return;
-      }
-
-      const rzp = new Razorpay({
-        key: PAYMENT_CONFIG.razorpayKeyId,
-        amount: plan.amountINR * 100,
-        currency: 'INR',
-        name: 'CleanAIText',
-        description: plan.name,
-        theme: { color: '#09090B' },
-        handler: function (response) {
-          if (response.razorpay_payment_id) activatePro(selectedPlan);
-        }
-      });
-      rzp.open();
-    }
-
-    checkProStatus();
   </script>
 </body>
 </html>
